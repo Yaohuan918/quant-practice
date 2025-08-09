@@ -17,6 +17,9 @@ df = df.sort_values('Date')
 # Compute simple daily returns on the value column (2nd col)
 val_col = df.columns[1]
 df['ret'] = df[val_col].pct_change()
+df["vol20"] = df['ret'].rolling(20).std() * (252 ** 0.5)
+print("\nRolling vol (20d, annualized) summary:")
+print(df["vol20"].describe())
 
 # Save enriched file
 out_csv = f"{sym}_results.csv"
